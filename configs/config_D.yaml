@@ -1,0 +1,41 @@
+# Config D — Fine-tune Config C trên VietEKYC
+# Tuần 5: Transfer learning — kỳ vọng F1 ~0.86 trên VietEKYC test set
+
+model:
+  config: "C"                     # Cùng kiến trúc với Config C
+  backbone: "efficientnet-b0"
+  dct_block_size: 8
+  num_classes: 2
+  pretrained_checkpoint: "/kaggle/working/output/checkpoints/model_C.pth"
+
+training:
+  phase1_epochs: 3        # Freeze encoder — ít hơn vì đã pretrained
+  phase2_epochs: 5         # Unfreeze all — ít hơn để tránh overfit
+  batch_size: 16           # Nhỏ hơn vì VietEKYC dataset nhỏ
+  lr: 5.0e-5               # LR thấp — fine-tune, không train từ đầu
+  lr_finetune: 1.0e-5
+  weight_decay: 1.0e-4
+  optimizer: "adam"
+  scheduler: "cosine"
+  early_stopping:
+    patience: 3
+    monitor: "val_f1"
+
+data:
+  data_dir: "/kaggle/working/data/dataset/viet"
+  image_size: 256
+  num_workers: 4
+  augmentation:
+    horizontal_flip: true
+    rotation: 15            # Augment mạnh hơn vì dataset nhỏ
+    color_jitter: 0.2
+    random_erasing: 0.1
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+
+output:
+  checkpoint_dir: "/kaggle/working/output/checkpoints"
+  results_dir: "/kaggle/working/output/results"
+  save_best_only: true
+  log_interval: 20

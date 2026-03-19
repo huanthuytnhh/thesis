@@ -1,0 +1,33 @@
+# Config B — DCT only (Frequency stream)
+# Tuần 5: Ablation study — frequency-only baseline
+
+model:
+  config: "B"
+  backbone: null          # Không dùng CNN backbone
+  dct_block_size: 8       # JPEG-standard 8×8 DCT
+  num_classes: 2
+  pretrained: false
+
+training:
+  epochs: 20
+  batch_size: 64          # Nhẹ hơn Config A, batch lớn hơn
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  optimizer: "adam"
+  scheduler: "cosine"
+
+data:
+  data_dir: "/kaggle/working/data/dataset/ffpp"
+  image_size: 256
+  num_workers: 4
+  augmentation:
+    horizontal_flip: true
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+
+output:
+  checkpoint_dir: "/kaggle/working/output/checkpoints"
+  results_dir: "/kaggle/working/output/results"
+  save_best_only: true
+  log_interval: 50

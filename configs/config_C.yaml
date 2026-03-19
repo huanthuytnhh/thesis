@@ -1,0 +1,38 @@
+# Config C — Hybrid: EfficientNetB0 + DCT (Spatial + Frequency)
+# Tuần 5: Main model — kỳ vọng F1 ~0.88
+
+model:
+  config: "C"
+  backbone: "efficientnet-b0"
+  dct_block_size: 8
+  num_classes: 2
+  pretrained: true
+  fusion: "concat"        # concat spatial + frequency features
+
+training:
+  phase1_epochs: 5        # Freeze encoder
+  phase2_epochs: 15       # Unfreeze all
+  batch_size: 32
+  lr: 1.0e-3
+  lr_finetune: 5.0e-5
+  weight_decay: 1.0e-4
+  optimizer: "adam"
+  scheduler: "cosine"
+
+data:
+  data_dir: "/kaggle/working/data/dataset/ffpp"
+  image_size: 256
+  num_workers: 4
+  augmentation:
+    horizontal_flip: true
+    rotation: 10
+    color_jitter: 0.1
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+
+output:
+  checkpoint_dir: "/kaggle/working/output/checkpoints"
+  results_dir: "/kaggle/working/output/results"
+  save_best_only: true
+  log_interval: 50
