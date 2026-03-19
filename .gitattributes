@@ -1,0 +1,5 @@
+# Git LFS — nếu cần commit file lớn
+# Hiện tại checkpoints lưu trên HF Hub, không cần LFS
+# Uncomment nếu muốn dùng LFS cho model weights:
+# *.pth filter=lfs diff=lfs merge=lfs -text
+# *.onnx filter=lfs diff=lfs merge=lfs -text

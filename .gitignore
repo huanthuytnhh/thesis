@@ -1,0 +1,91 @@
+# =============================================
+# DATA — tất cả data nằm trên Kaggle, không commit
+# =============================================
+data/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# =============================================
+# CHECKPOINTS — lưu trên HF Hub, không commit
+# =============================================
+checkpoints/
+*.pth
+*.onnx
+*.pt
+
+# =============================================
+# CONSENT FORMS — dữ liệu nhạy cảm
+# =============================================
+consent_forms/*.pdf
+consent_forms/*.jpg
+consent_forms/*.png
+!consent_forms/README.md
+
+# =============================================
+# PYTHON
+# =============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+*.egg-info/
+dist/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# =============================================
+# IDE & EDITOR
+# =============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =============================================
+# LOGS & MONITORING
+# =============================================
+logs/
+*.log
+runs/
+wandb/
+tensorboard/
+*.tfevents
+
+# =============================================
+# OS
+# =============================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# =============================================
+# TEMPORARY
+# =============================================
+tmp/
+temp/
+*.tmp
+.cache/
+
+# =============================================
+# CREDENTIALS
+# =============================================
+kaggle.json
+.env
+*.key
+
+# =============================================
+# RESULTS — KHÔNG gitignore
+# results/ được COMMIT sau khi train xong trên Kaggle
+# =============================================
